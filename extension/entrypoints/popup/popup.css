@@ -1,0 +1,40 @@
+/* The popup is narrow and scrollable. The shared theme handles colours; this just sizes it. */
+html,
+body {
+  margin: 0;
+  width: 400px;
+  min-height: 200px;
+  max-height: 600px;
+  overflow-y: auto;
+  background: #0b0f14;
+}
+
+#root .app {
+  max-width: 100%;
+  padding: 16px 16px 24px;
+  min-height: auto;
+}
+
+/* Tighten things that were sized for a full page. */
+#root .brand__name {
+  font-size: 20px;
+}
+#root .lede {
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+#root .verdict {
+  grid-template-columns: auto 1fr;
+  gap: 12px;
+  padding: 16px;
+}
+#root .verdict__confidence {
+  grid-column: 2;
+  text-align: left;
+}
+#root .findings {
+  grid-template-columns: 1fr;
+}
+#root .app__footer {
+  padding-top: 20px;
+}

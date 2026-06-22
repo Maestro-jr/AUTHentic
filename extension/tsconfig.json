@@ -1,0 +1,10 @@
+{
+  "extends": "./.wxt/tsconfig.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "paths": {
+      "@webapp/*": ["../webapp/src/*"]
+    }
+  },
+  "include": [".wxt/wxt.d.ts", "**/*.ts", "**/*.tsx", "../webapp/src/**/*"]
+}

@@ -1,0 +1,12 @@
+fastapi>=0.115
+uvicorn[standard]>=0.34
+pydantic>=2.9
+pydantic-settings>=2.6
+anthropic>=0.42
+python-multipart>=0.0.18
+pytest>=8.3
+httpx>=0.27
+
+# Optional: audio (scam voice note) transcription. Heavy (downloads a model on first use).
+#   pip install faster-whisper
+# faster-whisper>=1.0

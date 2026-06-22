@@ -1,0 +1,31 @@
+# Run the whole AUTHentic stack:  docker compose up --build
+# Web app → http://localhost:8080   (proxies /api and /health to the backend)
+# Backend  → http://localhost:8000  (Swagger at /docs)
+
+services:
+  backend:
+    build: ./backend
+    environment:
+      # Set your key here or in a .env file next to this compose file.
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - AUTOPSY_MODEL=${AUTOPSY_MODEL:-claude-sonnet-4-6}
+      - DATABASE_URL=sqlite:////data/authentic.db
+      - PORT=8000
+    volumes:
+      - authentic_data:/data
+    ports:
+      - "8000:8000"
+
+  webapp:
+    build:
+      context: ./webapp
+      # Empty API base → the web app uses same-origin /api, which nginx proxies to backend.
+      args:
+        VITE_API_BASE: ""
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+
+volumes:
+  authentic_data:

@@ -1,0 +1,1 @@
+{"root":["./src/app.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/components/autopsyreport.tsx","./src/components/pastebox.tsx","./src/components/scammerscript.tsx","./src/components/verdictbanner.tsx","./src/lib/api.ts","./src/lib/sharecard.ts","./src/lib/survivor.ts","./src/lib/types.ts"],"version":"5.9.3"}

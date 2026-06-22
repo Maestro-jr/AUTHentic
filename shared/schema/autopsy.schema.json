@@ -1,0 +1,85 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://authentic.app/schema/autopsy.schema.json",
+  "title": "Autopsy",
+  "description": "Structured forensic autopsy of a suspicious message. Mirror of backend/app/schemas/autopsy.py.",
+  "type": "object",
+  "required": ["verdict", "confidence", "cause_of_death", "meta"],
+  "properties": {
+    "verdict": { "type": "string", "enum": ["SAFE", "SUSPICIOUS", "DANGER"] },
+    "confidence": { "type": "integer", "minimum": 0, "maximum": 100 },
+    "confidence_note": { "type": "string" },
+    "cause_of_death": { "type": "string" },
+    "murder_weapon": { "type": "string" },
+    "motive": { "type": "string" },
+    "psychological_tricks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "explanation"],
+        "properties": {
+          "name": { "type": "string" },
+          "explanation": { "type": "string" }
+        }
+      }
+    },
+    "time_of_death": { "type": "array", "items": { "type": "string" } },
+    "scammers_script": { "type": "array", "items": { "type": "string" } },
+    "antidote": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["action"],
+        "properties": {
+          "action": { "type": "string" },
+          "urgency": { "type": "string", "enum": ["now", "if_exposed", "soon"] }
+        }
+      }
+    },
+    "indicators": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["type", "value"],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["url", "domain", "phone", "email", "account_name", "amount"]
+          },
+          "value": { "type": "string" },
+          "note": { "type": "string" },
+          "reported_count": { "type": "integer", "minimum": 0 }
+        }
+      }
+    },
+    "explain_simple": { "type": "string" },
+    "teach_back": {
+      "type": ["object", "null"],
+      "required": ["question", "answer"],
+      "properties": {
+        "question": { "type": "string" },
+        "answer": { "type": "string" }
+      }
+    },
+    "share_card": {
+      "type": ["object", "null"],
+      "required": ["headline", "one_liner"],
+      "properties": {
+        "headline": { "type": "string" },
+        "one_liner": { "type": "string" },
+        "top_tricks": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "meta": {
+      "type": "object",
+      "required": ["model"],
+      "properties": {
+        "model": { "type": "string" },
+        "language": { "type": "string" },
+        "latency_ms": { "type": "integer" },
+        "schema_version": { "type": "string" },
+        "mock": { "type": "boolean" }
+      }
+    }
+  }
+}
